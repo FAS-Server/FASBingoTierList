@@ -1,0 +1,7 @@
+{
+    "type": "one_of",
+    "objectives": [
+        "minecraft:raw_iron",
+        "minecraft:raw_iron_block"
+    ]
+}

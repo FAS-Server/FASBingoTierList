@@ -1,0 +1,7 @@
+{
+    "type": "one_of",
+    "objectives": [
+        "minecraft:pale_moss_block",
+        "minecraft:pale_moss_carpet"
+    ]
+}

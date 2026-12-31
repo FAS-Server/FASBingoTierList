@@ -1,0 +1,7 @@
+{
+    "type": "one_of",
+    "objectives": [
+        "minecraft:raw_copper",
+        "minecraft:raw_copper_block"
+    ]
+}

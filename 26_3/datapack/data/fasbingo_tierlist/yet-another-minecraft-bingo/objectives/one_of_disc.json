@@ -1,0 +1,7 @@
+{
+    "type": "one_of",
+    "objectives": [
+        "minecraft:disc_fragment_5",
+        "minecraft:music_disc_5"
+    ]
+}

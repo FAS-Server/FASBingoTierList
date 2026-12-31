@@ -1,0 +1,13 @@
+{
+    "type": "one_of",
+    "objectives": [
+        "minecraft:iron_bars",
+        "minecraft:iron_block",
+        "minecraft:iron_boots",
+        "minecraft:iron_chestplate",
+        "minecraft:iron_helmet",
+        "minecraft:iron_ingot",
+        "minecraft:iron_leggings",
+        "minecraft:iron_nugget"
+    ]
+}

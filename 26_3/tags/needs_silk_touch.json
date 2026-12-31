@@ -1,5 +1,12 @@
 {
     "values": [
+        "fasbingo_tierlist:one_of_coral",
+        "fasbingo_tierlist:one_of_coral_block",
+        "fasbingo_tierlist:one_of_coral_fan",
+        "fasbingo_tierlist:one_of_dead_coral",
+        "fasbingo_tierlist:one_of_dead_coral_fan",
+        "fasbingo_tierlist:one_of_ice",
+        "fasbingo_tierlist:one_of_mushroom_block",
         "minecraft:amethyst_cluster",
         "minecraft:bee_nest",
         "minecraft:blue_ice",
@@ -63,11 +70,6 @@
         "minecraft:tube_coral",
         "minecraft:tube_coral_block",
         "minecraft:tube_coral_fan",
-        "minecraft:warped_nylium",
-        "yet-another-minecraft-bingo:simplified/one_of_coral",
-        "yet-another-minecraft-bingo:simplified/one_of_coral_block",
-        "yet-another-minecraft-bingo:simplified/one_of_coral_fan",
-        "yet-another-minecraft-bingo:simplified/one_of_dead_coral",
-        "yet-another-minecraft-bingo:simplified/one_of_dead_coral_fan"
+        "minecraft:warped_nylium"
     ]
 }

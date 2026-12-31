@@ -1,0 +1,9 @@
+{
+    "type": "one_of",
+    "objectives": [
+        "minecraft:chiseled_cinnabar",
+        "minecraft:cinnabar",
+        "minecraft:cinnabar_bricks",
+        "minecraft:polished_cinnabar"
+    ]
+}

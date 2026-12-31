@@ -1,0 +1,8 @@
+{
+    "type": "one_of",
+    "objectives": [
+        "minecraft:chiseled_resin_bricks",
+        "minecraft:resin_brick",
+        "minecraft:resin_bricks"
+    ]
+}

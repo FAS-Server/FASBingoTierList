@@ -1,0 +1,11 @@
+{
+    "type": "one_of",
+    "objectives": [
+        "minecraft:chiseled_deepslate",
+        "minecraft:cobbled_deepslate",
+        "minecraft:deepslate",
+        "minecraft:deepslate_bricks",
+        "minecraft:deepslate_tiles",
+        "minecraft:polished_deepslate"
+    ]
+}

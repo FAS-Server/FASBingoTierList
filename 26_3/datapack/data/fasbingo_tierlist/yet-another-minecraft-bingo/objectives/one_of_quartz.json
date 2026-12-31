@@ -1,0 +1,10 @@
+{
+    "type": "one_of",
+    "objectives": [
+        "minecraft:chiseled_quartz_block",
+        "minecraft:quartz",
+        "minecraft:quartz_block",
+        "minecraft:quartz_bricks",
+        "minecraft:quartz_pillar"
+    ]
+}

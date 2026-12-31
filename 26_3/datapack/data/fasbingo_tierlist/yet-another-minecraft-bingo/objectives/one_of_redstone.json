@@ -1,0 +1,7 @@
+{
+    "type": "one_of",
+    "objectives": [
+        "minecraft:redstone",
+        "minecraft:redstone_block"
+    ]
+}

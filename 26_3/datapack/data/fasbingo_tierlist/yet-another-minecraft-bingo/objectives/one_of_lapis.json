@@ -1,0 +1,7 @@
+{
+    "type": "one_of",
+    "objectives": [
+        "minecraft:lapis_block",
+        "minecraft:lapis_lazuli"
+    ]
+}

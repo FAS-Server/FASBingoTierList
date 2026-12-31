@@ -1,0 +1,7 @@
+{
+    "type": "one_of",
+    "objectives": [
+        "minecraft:diorite",
+        "minecraft:polished_diorite"
+    ]
+}

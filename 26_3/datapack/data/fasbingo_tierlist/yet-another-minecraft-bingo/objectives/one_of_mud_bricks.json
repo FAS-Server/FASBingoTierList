@@ -1,0 +1,7 @@
+{
+    "type": "one_of",
+    "objectives": [
+        "minecraft:mud_bricks",
+        "minecraft:packed_mud"
+    ]
+}

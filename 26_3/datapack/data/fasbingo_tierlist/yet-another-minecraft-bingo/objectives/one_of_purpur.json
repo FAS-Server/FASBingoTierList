@@ -1,0 +1,7 @@
+{
+    "type": "one_of",
+    "objectives": [
+        "minecraft:purpur_block",
+        "minecraft:purpur_pillar"
+    ]
+}

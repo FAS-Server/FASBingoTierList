@@ -1,0 +1,7 @@
+{
+    "type": "one_of",
+    "objectives": [
+        "minecraft:netherite_block",
+        "minecraft:netherite_ingot"
+    ]
+}

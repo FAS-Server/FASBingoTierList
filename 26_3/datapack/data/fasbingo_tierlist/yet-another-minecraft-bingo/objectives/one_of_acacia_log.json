@@ -1,0 +1,7 @@
+{
+    "type": "one_of",
+    "objectives": [
+        "minecraft:acacia_log",
+        "minecraft:stripped_acacia_log"
+    ]
+}

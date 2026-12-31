@@ -1,5 +1,8 @@
 {
     "values": [
+        "fasbingo_tierlist:one_of_end_stone",
+        "fasbingo_tierlist:one_of_purpur",
+        "fasbingo_tierlist:one_of_shulker_box",
         "minecraft:black_shulker_box",
         "minecraft:blue_shulker_box",
         "minecraft:brown_shulker_box",

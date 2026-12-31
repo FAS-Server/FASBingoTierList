@@ -1,0 +1,8 @@
+{
+    "type": "one_of",
+    "objectives": [
+        "minecraft:blue_egg",
+        "minecraft:brown_egg",
+        "minecraft:egg"
+    ]
+}

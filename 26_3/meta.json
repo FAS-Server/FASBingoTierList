@@ -32,23 +32,9 @@
   "one_of": {
     "aggregate": "min",
     "applies_to": "FASBingoTierList_26.3.simplified",
-    "dropped": [
-      "yet-another-minecraft-bingo:simplified/one_of_banner_pattern",
-      "yet-another-minecraft-bingo:simplified/one_of_concrete",
-      "yet-another-minecraft-bingo:simplified/one_of_concrete_powder",
-      "yet-another-minecraft-bingo:simplified/one_of_diamond_armor",
-      "yet-another-minecraft-bingo:simplified/one_of_dye",
-      "yet-another-minecraft-bingo:simplified/one_of_explorer_map",
-      "yet-another-minecraft-bingo:simplified/one_of_flower",
-      "yet-another-minecraft-bingo:simplified/one_of_leather_armor",
-      "yet-another-minecraft-bingo:simplified/one_of_music_disc",
-      "yet-another-minecraft-bingo:simplified/one_of_nautilus_armor",
-      "yet-another-minecraft-bingo:simplified/one_of_pottery_sherd",
-      "yet-another-minecraft-bingo:simplified/one_of_stained_glass_pane"
-    ],
+    "namespace": "fasbingo_tierlist",
     "scope": "same_band",
-    "sha256": "d01eee373f08e3175b26eed66db28f40c190e33bb722dff19f195d075040dc7b",
-    "source": "data/knowledge/tierlist/one_of.json"
+    "source": "family"
   },
   "pack": "26.3",
   "tierlists": {
@@ -76,22 +62,22 @@
     },
     "FASBingoTierList_26.3.simplified": {
       "band_counts": {
-        "A": 146,
-        "B": 289,
-        "C": 205,
-        "D": 87,
-        "S": 157
+        "A": 132,
+        "B": 266,
+        "C": 187,
+        "D": 83,
+        "S": 144
       },
       "counts": {
-        "entries": 884,
-        "group_items": 342,
-        "groups": 74,
-        "one_of": 28,
-        "one_of_dropped": 12,
+        "entries": 812,
+        "group_items": 196,
+        "groups": 35,
+        "one_of": 60,
+        "one_of_dropped": 0,
         "rows": 1534,
         "scored": 1530,
         "shape_excluded": 423,
-        "singles": 514,
+        "singles": 556,
         "unscored": 4
       },
       "kind": "simplified"

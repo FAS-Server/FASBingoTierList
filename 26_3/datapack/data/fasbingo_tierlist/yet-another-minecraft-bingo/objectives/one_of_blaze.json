@@ -1,0 +1,7 @@
+{
+    "type": "one_of",
+    "objectives": [
+        "minecraft:blaze_powder",
+        "minecraft:blaze_rod"
+    ]
+}

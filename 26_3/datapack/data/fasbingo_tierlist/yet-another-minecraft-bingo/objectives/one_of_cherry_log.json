@@ -1,0 +1,7 @@
+{
+    "type": "one_of",
+    "objectives": [
+        "minecraft:cherry_log",
+        "minecraft:stripped_cherry_log"
+    ]
+}

@@ -1,0 +1,11 @@
+{
+    "type": "one_of",
+    "objectives": [
+        "minecraft:chiseled_sulfur",
+        "minecraft:polished_sulfur",
+        "minecraft:potent_sulfur",
+        "minecraft:sulfur",
+        "minecraft:sulfur_bricks",
+        "minecraft:sulfur_spike"
+    ]
+}
