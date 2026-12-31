@@ -1,0 +1,16 @@
+{
+  "itemFilterPresets": {
+    "everything": "-tedious -unobtainable",
+    "full_tierlist": "+FASBingoTierList_26.3.full -tedious -unobtainable",
+    "simplified_tierlist": "+FASBingoTierList_26.3.simplified -tedious -unobtainable",
+    "overworld_tierlist": "+FASBingoTierList_26.3.full -in_the_end -in_the_nether -tedious -unobtainable"
+  },
+  "difficultyPresets": {
+    "easy": [0, 0, 9, 10, 6],
+    "medium": [0, 0, 11, 12, 2],
+    "hard": [0, 4, 9, 12, 0],
+    "extreme": [2, 8, 5, 10, 0],
+    "impossible": [5, 7, 6, 5, 2],
+    "all_s": [25, 0, 0, 0, 0]
+  }
+}
