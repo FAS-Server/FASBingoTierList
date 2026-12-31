@@ -39,10 +39,13 @@ Each target Minecraft version has its own directory. A new directory is created 
 1. Copy the desired `*.tierlist.json` file(s) into `config/yet-another-minecraft-bingo/tierlists/`.
 2. Copy `tags/*.json` into `config/yet-another-minecraft-bingo/tags/`. Tags with the same name override the mod's built-in tags.
 3. Copy the `datapack/` folder into `<world>/datapacks/` (or zip it and copy the archive) and make sure it is enabled. It defines the `fasbingo_tierlist:one_of_*` objectives used by `simplified.tierlist.json`.
-4. Set the filter parameter in `cards[].itemFilter`: use `+FASBingoTierList_<mc_ver>.full` for the full item pool, or `+FASBingoTierList_<mc_ver>.simplified` for the simplified item pool.
-5. Enter the filter parameter from step 4 in the card creation filter of `config/yet-another-minecraft-bingo/game-options-default.json`.
-6. Add the filter parameter from step 4 to `itemFilterPresets` in `config/yet-another-minecraft-bingo/config.json` for use with `/bingo filter`.
+4. Add preset filters to `itemFilterPresets` in `config/yet-another-minecraft-bingo/config.json`, for example:
+   - `"full_tierlist": "+FASBingoTierList_<mc_ver>.full -tedious -unobtainable"`
+   - `"simplified_tierlist": "+FASBingoTierList_<mc_ver>.simplified -tedious -unobtainable"`
+
+   The preset keys must not be `full` or `simplified`: the mod's built-in `filters.json` already defines `simplified` (and other preset ids) and its data preset overrides a config preset with the same id.
+5. Set the default card filter in `cards[].itemFilter` of `config/yet-another-minecraft-bingo/game-options.json` (and `game-options-default.json` for resets): `+FASBingoTierList_<mc_ver>.full -tedious -unobtainable` for the full item pool, or `+FASBingoTierList_<mc_ver>.simplified -tedious -unobtainable` for the simplified item pool.
 
 These configurations are read only from `config/`, so you need to restart the game or reload the mod data after editing them. When selecting a single tier list with `+<tierlist_name>`, there is no need to add `-challenge -advancements`; to keep the mod's default exclusions, append `-tedious -unobtainable` to the parameter.
 
-Yet Another Minecraft Bingo's built-in `tierlists/*.tierlist.json` files will not be selected by the filter and may be kept or deleted.
+The mod's built-in presets (`items`, `in_overworld`, `advancements`, `simplified`) and their tier lists are left untouched and remain available; keep the built-in `tierlists/*.tierlist.json` files. Our own presets use different ids so they do not override the built-in `simplified` preset.
