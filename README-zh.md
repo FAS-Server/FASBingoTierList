@@ -1,0 +1,92 @@
+# FASBingoTierList
+
+本项目根据 [Youmiel/BingoItemGrading](https://github.com/Youmiel/BingoItemGrading) 的评分，为 [FAS-Server/FASBingoWorldgen](https://github.com/FAS-Server/FASBingoWorldgen) 生成物品难度分级表，并以 [Yet Another Minecraft Bingo](https://modrinth.com/mod/yet-another-minecraft-bingo) 使用的 `*.tierlist.json` 格式导出。项目只整理物品目标，不包含 `challenge` 和 `advancements`。
+
+## 构建产物
+
+每个目标 Minecraft 版本都有独立目录。只有当该版本新增物品或进度路线时才会创建新目录；同一版本内更新评分时，现有构建产物会原地覆盖：
+
+```text
+<mc_ver>/
+  FASBingoTierList_<mc_ver>.full.tierlist.json
+  FASBingoTierList_<mc_ver>.full.csv
+  FASBingoTierList_<mc_ver>.simplified.tierlist.json
+  FASBingoTierList_<mc_ver>.simplified.csv
+  meta.json
+  presets.json
+  tags/
+    in_overworld.json
+    in_the_nether.json
+    in_the_end.json
+    needs_silk_touch.json
+  datapack/
+    pack.mcmeta
+    data/
+      fasbingo_tierlist/
+        yet-another-minecraft-bingo/
+          objectives/
+            one_of_*.json
+```
+
+- `full.tierlist.json`：Yet Another Minecraft Bingo 的完整物品列表，保留形态变体，不合并 `one_of` 分组。
+- `simplified.tierlist.json`：简化物品列表，移除形态变体，并将同难度、同物品族的目标合并为本项目的 `fasbingo_tierlist:one_of_*` 目标。
+- 两份 `.csv` 文件：用于人工检查，包含可到达维度和推荐维度列。
+- `meta.json`：记录评分标准、输入指纹，以及各难度等级中的物品数量。
+- `presets.json`：用于模组配置的 `itemFilterPresets` 和 `difficultyPresets` 配置块，已根据导出的分级表调整。
+- `tags/`：推荐维度标签和精准采集标签。
+- `datapack/`：定义 `fasbingo_tierlist:one_of_*` 目标的数据包；简化分级表和标签会引用这些目标。目标 ID 和成员列表由分级表统一生成。完整分级表不引用这些目标。
+
+## 安装
+
+1. 将所需的 `*.tierlist.json` 文件复制到 `config/yet-another-minecraft-bingo/tierlists/`。
+2. 将 `tags/*.json` 复制到 `config/yet-another-minecraft-bingo/tags/`。相同名称的标签会覆盖模组内置标签。
+3. 将 `datapack/` 文件夹复制到 `<world>/datapacks/`，也可以压缩为 zip 后复制到该目录，并确保数据包已启用。它定义了 `simplified.tierlist.json` 使用的 `fasbingo_tierlist:one_of_*` 目标。
+4. 将 `presets.json` 中的 `itemFilterPresets` 和 `difficultyPresets` 配置块合并到 `config/yet-another-minecraft-bingo/config.json`。
+5. 在 `config/yet-another-minecraft-bingo/game-options.json` 中设置默认卡片筛选器，重置时也应同时更新 `game-options-default.json`：完整物品池使用 `+FASBingoTierList_<mc_ver>.full -tedious -unobtainable`，简化物品池使用 `+FASBingoTierList_<mc_ver>.simplified -tedious -unobtainable`。
+
+这些配置只从 `config/` 读取；修改后需要重启游戏或重新加载模组数据。请保留 `presets.json` 提供的 preset key 和文件顺序，不要使用内置的 `full` 或 `simplified` filter key，并保留模组内置的 preset 和 tier list。
+
+选择单一 tier list 时，例如使用 `+<tierlist_name>`，不需要额外添加 `-challenge -advancements`。若要保留模组默认排除项，可在参数末尾追加 `-tedious -unobtainable`。
+
+## 对 Yet Another Minecraft Bingo 的改变
+
+本仓库为 Yet Another Minecraft Bingo 增加 FAS 专用物品池、筛选 preset、难度分布、维度标签，以及简化 tier list 所需的目标。它不会替换模组的内置 preset 或 tier list。
+
+### 物品池
+
+- 完整 tier list 保留形态变体和独立物品条目。
+- 简化 tier list 移除形态变体，并将同难度、同物品族的兼容成员合并为 `fasbingo_tierlist:one_of_*` 目标。
+- 两份 tier list 都排除 `challenge` 和 `advancements`。
+- `.csv` 文件提供人工检查所需的可到达维度和推荐维度等详细信息。
+
+### 筛选预设
+
+- `everything`：提供排除 `tedious` 和 `unobtainable` 目标的基础筛选。
+- `full_tierlist`：选择完整 FAS tier list，并排除 `tedious` 和 `unobtainable` 目标。
+- `simplified_tierlist`：选择简化 FAS tier list，并排除 `tedious` 和 `unobtainable` 目标。
+- `overworld_tierlist`：选择完整 FAS tier list，同时排除 Nether 和 End 目标。
+
+大厅优先显示配置 preset，再显示模组 jar 中的内置 preset。请保留 `presets.json` 中的顺序，因为大厅筛选器和难度面板只会显示每页的前几个条目。
+
+若只需要主世界卡片，使用 `-in_the_nether -in_the_end` 排除维度比使用 `+in_overworld` 作为包含筛选更合适。单独使用包含筛选时，可能无法保留 FAS tier list 的难度等级分配，并会与模组内置 tier list 合并。
+
+### 难度预设
+
+- `easy`、`medium`、`hard` 和 `extreme` 在 S、A、B、C、D 等难度等级之间提供递进的更高难度分布。
+- `impossible` 和 `all_s` 提供刻意设计的极端分布。
+- 每个 preset 都代表一张包含 25 个格子的卡片，各难度数量之和均为 25。
+- 大厅难度面板只显示前四个 preset。可通过 `/bingo options difficulty <name>` 选择 `impossible` 或 `all_s`。
+- 可通过 `/bingo options difficulty <S> <A> <B> <C> <D>` 直接应用自定义分布。
+- `all_s` 会从 S 难度等级抽取所有格子。S 难度物品池已考虑模组应用目标和分组限制后的容量，足以填满 25 格卡片。
+
+### 维度和精准采集标签
+
+- `in_overworld`、`in_the_nether` 和 `in_the_end` 描述物品推荐所在的维度。
+- `needs_silk_touch` 标识需要精准采集才能获得的目标。
+- 相同名称的标签会覆盖模组内置标签，可直接用于筛选表达式或筛选 preset。
+
+### 简化目标
+
+- 数据包定义简化 tier list 和对应标签所引用的 `one_of_*` 目标。
+- 完整 tier list 不使用这些目标。
+- 对于每个目标 Minecraft 版本，生成的目标 ID 和成员列表始终与 tier list 构建产物保持一致。
