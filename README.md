@@ -42,7 +42,20 @@ Each target Minecraft version has its own directory. A new directory is created 
 2. Copy `tags/*.json` into `config/yet-another-minecraft-bingo/tags/`. Tags with the same name override the mod's built-in tags.
 3. Copy the `datapack/` folder into `<world>/datapacks/` (or zip it and copy the archive) and make sure it is enabled. It defines the `fasbingo_tierlist:one_of_*` objectives used by `simplified.tierlist.json`.
 4. Merge the `itemFilterPresets` and `difficultyPresets` blocks from `presets.json` into `config/yet-another-minecraft-bingo/config.json`.
-5. Set the default card filter in `cards[].itemFilter` of `config/yet-another-minecraft-bingo/game-options.json` (and `game-options-default.json` for resets): `+FASBingoTierList_<mc_ver>.full -tedious -unobtainable` for the full item pool, or `+FASBingoTierList_<mc_ver>.simplified -tedious -unobtainable` for the simplified item pool.
+5. In `config/yet-another-minecraft-bingo/game-options.json` and `config/yet-another-minecraft-bingo/game-options-default.json`, find the `itemFilter` field in each entry of the `cards` array:
+   - For the full item pool, set:
+
+     ```json
+     "itemFilter": "+FASBingoTierList_<mc_ver>.full -tedious -unobtainable"
+     ```
+
+   - For the simplified item pool, set:
+
+     ```json
+     "itemFilter": "+FASBingoTierList_<mc_ver>.simplified -tedious -unobtainable"
+     ```
+
+   `game-options.json` controls the current configuration, while `game-options-default.json` controls the configuration restored after a reset. If reset behavior does not need to be changed, only edit `game-options.json`.
 
 These configurations are read only from `config/`, so you need to restart the game or reload the mod data after editing them. Keep the preset keys and file order provided by `presets.json`. Filter keys must not be `full` or `simplified`, and the mod's built-in presets and tier lists should remain in place.
 

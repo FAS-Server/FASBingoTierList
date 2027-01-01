@@ -42,7 +42,20 @@
 2. 将 `tags/*.json` 复制到 `config/yet-another-minecraft-bingo/tags/`。相同名称的标签会覆盖模组内置标签。
 3. 将 `datapack/` 文件夹复制到 `<world>/datapacks/`，也可以压缩为 zip 后复制到该目录，并确保数据包已启用。它定义了 `simplified.tierlist.json` 使用的 `fasbingo_tierlist:one_of_*` 目标。
 4. 将 `presets.json` 中的 `itemFilterPresets` 和 `difficultyPresets` 配置块合并到 `config/yet-another-minecraft-bingo/config.json`。
-5. 在 `config/yet-another-minecraft-bingo/game-options.json` 中设置默认卡片筛选器，重置时也应同时更新 `game-options-default.json`：完整物品池使用 `+FASBingoTierList_<mc_ver>.full -tedious -unobtainable`，简化物品池使用 `+FASBingoTierList_<mc_ver>.simplified -tedious -unobtainable`。
+5. 在 `config/yet-another-minecraft-bingo/game-options.json` 和 `config/yet-another-minecraft-bingo/game-options-default.json` 的 `cards` 数组中找到每张卡片的 `itemFilter` 字段：
+   - 完整物品池填写：
+
+     ```json
+     "itemFilter": "+FASBingoTierList_<mc_ver>.full -tedious -unobtainable"
+     ```
+
+   - 简化物品池填写：
+
+     ```json
+     "itemFilter": "+FASBingoTierList_<mc_ver>.simplified -tedious -unobtainable"
+     ```
+
+   `game-options.json` 控制当前配置，`game-options-default.json` 控制重置后的默认配置；若不需要重置为完整列表，可以只修改前者。
 
 这些配置只从 `config/` 读取；修改后需要重启游戏或重新加载模组数据。请保留 `presets.json` 提供的 preset key 和文件顺序，不要使用内置的 `full` 或 `simplified` filter key，并保留模组内置的 preset 和 tier list。
 
