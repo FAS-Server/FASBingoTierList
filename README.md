@@ -41,32 +41,52 @@ Each target Minecraft version has its own directory. A new directory is created 
 1. Copy the desired `*.tierlist.json` file(s) into `config/yet-another-minecraft-bingo/tierlists/`.
 2. Copy `tags/*.json` into `config/yet-another-minecraft-bingo/tags/`. Tags with the same name override the mod's built-in tags.
 3. Copy the `datapack/` folder into `<world>/datapacks/` (or zip it and copy the archive) and make sure it is enabled. It defines the `fasbingo_tierlist:one_of_*` objectives used by `simplified.tierlist.json`.
-4. Merge the `itemFilterPresets` and `difficultyPresets` blocks from `presets.json` into `config/yet-another-minecraft-bingo/config.json`. Filter preset keys must not be `full` or `simplified`: the mod's built-in `filters.json` already defines `simplified` and its data preset overrides a config preset with the same id.
+4. Merge the `itemFilterPresets` and `difficultyPresets` blocks from `presets.json` into `config/yet-another-minecraft-bingo/config.json`.
 5. Set the default card filter in `cards[].itemFilter` of `config/yet-another-minecraft-bingo/game-options.json` (and `game-options-default.json` for resets): `+FASBingoTierList_<mc_ver>.full -tedious -unobtainable` for the full item pool, or `+FASBingoTierList_<mc_ver>.simplified -tedious -unobtainable` for the simplified item pool.
 
-These configurations are read only from `config/`, so you need to restart the game or reload the mod data after editing them. When selecting a single tier list with `+<tierlist_name>`, there is no need to add `-challenge -advancements`; to keep the mod's default exclusions, append `-tedious -unobtainable` to the parameter.
+These configurations are read only from `config/`, so you need to restart the game or reload the mod data after editing them. Keep the preset keys and file order provided by `presets.json`. Filter keys must not be `full` or `simplified`, and the mod's built-in presets and tier lists should remain in place.
 
-The mod's built-in presets (`items`, `in_overworld`, `advancements`, `simplified`) and their tier lists are left untouched and remain available; keep the built-in `tierlists/*.tierlist.json` files. Our own presets use different ids so they do not override the built-in `simplified` preset.
+When selecting a single tier list with `+<tierlist_name>`, there is no need to add `-challenge -advancements`; to keep the mod's default exclusions, append `-tedious -unobtainable` to the parameter.
 
-## Presets
+## Changes to Yet Another Minecraft Bingo
 
-`presets.json` holds the `itemFilterPresets` and `difficultyPresets` blocks tuned against these tier lists. The mod reads them from `config/`, normalizes the filter tokens, and writes the file back without its hand-written comments.
+This repository adds FAS-specific item pools, filter presets, difficulty distributions, dimension tags, and the objectives required by simplified tier lists. It does not replace the mod's built-in presets or tier lists.
 
-### Filter presets
+### Item Pools
 
-- The lobby filter panel lists the config presets first in file order, then the mod's built-in presets from the jar, 4 entries per page, so the 4 config presets fill page 1 and the built-ins fill page 2.
-- `overworld_tierlist` restricts the list by excluding `in_the_nether` and `in_the_end` instead of including `in_overworld`: `+<name>` is a union whitelist, so `+FASBingoTierList_<mc_ver>.full +in_overworld` includes the whole list, while `+in_overworld` alone leaves `hasIncludeList` false and merges every built-in tier list, dropping the band assignment.
-- With `-tedious -unobtainable` the full pool holds 1281 items and the overworld pool 1138: S 66 to 27, A 152 to 57, B 398 to 389, C 510 and D 155 unchanged.
+- The full tier list preserves shape variants and individual item entries.
+- The simplified tier list removes shape variants and combines compatible family members in the same difficulty band into `fasbingo_tierlist:one_of_*` objectives.
+- Both tier lists exclude challenge objectives and advancements.
+- The CSV files provide manual-review detail, including reachable dimensions and recommended dimensions.
 
-### Difficulty presets
+### Filter Presets
 
-- Each value is `[S, A, B, C, D]` and must sum to 25.
-- The lobby difficulty panel shows only the first 4 keys of `difficultyPresets`, so `impossible` and `all_s` are selectable only through `/bingo options difficulty <name>`. Any distribution can be applied directly with `/bingo options difficulty <S> <A> <B> <C> <D>`.
-- `all_s` draws every tile from S. After group exclusivity the S pools still hold 57 items, and 27 and 28 items with `overworld_tierlist`, so a 25-tile card always fills.
-- The figures below come from a card-draw simulation over the full list with the mod's draw rules; `clean` is the share of cards with a line whose most expensive tile costs at most 39 TU, which is the C band ceiling.
-  - `easy` `[0, 0, 9, 10, 6]`: clean 0.73, median bottleneck 33 TU.
-  - `medium` `[0, 0, 11, 12, 2]`: clean 0.41, median bottleneck 43 TU.
-  - `hard` `[0, 4, 9, 12, 0]`: clean 0.19, median bottleneck 53 TU.
-  - `extreme` `[2, 8, 5, 10, 0]`: clean 0.06, median bottleneck 119 TU.
-  - `impossible` `[5, 7, 6, 5, 2]`: clean 0.01, median bottleneck 165 TU.
-  - `all_s` `[25, 0, 0, 0, 0]`: clean 0.00, median bottleneck 1224 TU.
+- `everything` provides the base exclusions for tedious and unobtainable objectives.
+- `full_tierlist` selects the full FAS tier list and excludes tedious and unobtainable objectives.
+- `simplified_tierlist` selects the simplified FAS tier list and excludes tedious and unobtainable objectives.
+- `overworld_tierlist` selects the full FAS tier list while excluding Nether and End objectives.
+
+The lobby lists config presets before built-in presets. Preserve the order in `presets.json`, because the lobby difficulty and filter panels display only the first entries of each page.
+
+For an overworld-only card, excluding `in_the_nether` and `in_the_end` is preferable to adding `+in_overworld` as an include filter. An include filter alone does not preserve the FAS tier-list band assignment when it is combined with the mod's built-in lists.
+
+### Difficulty Presets
+
+- `easy`, `medium`, `hard`, and `extreme` provide progressively more demanding distributions across the S, A, B, C, and D bands.
+- `impossible` and `all_s` provide intentionally extreme distributions.
+- Each preset is a distribution of 25 tiles. All presets sum to 25.
+- The lobby difficulty panel shows the first four presets. Select `impossible` or `all_s` with `/bingo options difficulty <name>`.
+- A custom distribution can be applied directly with `/bingo options difficulty <S> <A> <B> <C> <D>`.
+- `all_s` draws every tile from the S band. The S pool is designed to support a 25-tile card after the mod applies objective and group restrictions.
+
+### Dimension and Silk Touch Tags
+
+- `in_overworld`, `in_the_nether`, and `in_the_end` describe the recommended dimensions for items.
+- `needs_silk_touch` identifies objectives that require Silk Touch.
+- These tags override the mod's built-in tags with the same names and can be used directly in filter expressions or filter presets.
+
+### Simplified Objectives
+
+- The data pack defines the `one_of_*` objectives referenced by the simplified tier list and matching tags.
+- The full tier list does not use these objectives.
+- Generated objective IDs and member lists stay coordinated with the tier-list artifacts for the target Minecraft version.
