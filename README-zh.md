@@ -117,6 +117,7 @@
 ### 简化目标
 
 - 数据包定义两份 tier list 和对应标签所引用的 `one_of_*` 目标。
-- 物品族目标只用于简化 tier list：同族、同难度，成本取最便宜成员；跨难度的概念族按难度分桶，每桶至少两件才成目标。
-- 共享来源的地图目标用于两份 tier list：`fasbingo_tierlist:one_of_cartographer_map` 合并制图师出售的地图，`fasbingo_tierlist:one_of_abandoned_camp_map` 合并废弃营地的地图。成员共享同一抽取池，所以成本取各成员成本倒数和 `1 / Σ(1/cᵢ)` 的倒数，并按折算后的成本重算难度档。
+- 物品族目标只用于简化 tier list：同族、同难度；跨难度的概念族按难度分桶，每桶至少两件才成目标。
+- 共享来源的地图目标用于两份 tier list：`fasbingo_tierlist:one_of_cartographer_map` 合并制图师出售的地图，`fasbingo_tierlist:one_of_abandoned_camp_map` 合并废弃营地的地图。
+- 成本从「一次抽取」算：成员来自同一次抽取事件时（同一张单池战利品表，如考古刷的 `one_of_pottery_sherd_a` / `one_of_pottery_sherd_s`；同一个村民等级报价池，如制图师地图；或一趟同时产出多个成员的动作，如废弃营地地图），固定开销只付一次、概率在边际相加，并按求出的成本重算难度档；没有命中抽取事件的目标成本取最便宜成员。
 - 对于每个目标 Minecraft 版本，生成的目标 ID 和成员列表始终与 tier list 构建产物保持一致。

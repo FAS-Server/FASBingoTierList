@@ -1,11 +1,11 @@
 entry,band,tier,kind,group,members,whole_cost_tu,p95_cost_tu,route,feasible_dimension,route_dimension
 minecraft:music_disc_creator_music_box,S,11,item,,,332.6338,668.6693,brush:music_disc_creator_music_box:pots_trial_chambers_corridor,overworld,overworld
 minecraft:tide_armor_trim_smithing_template,S,11,item,,,434.4605,1073.6965,kill:tide_armor_trim_smithing_template:elder_guardian,overworld,overworld
+fasbingo_tierlist:one_of_pottery_sherd_s,S,11,one_of,,7,631.2790,654.9893,oneof:minecraft:archaeology/trail_ruins_rare,overworld,overworld
 minecraft:sculk_sensor,S,11,item,,,643.8729,643.8729,loot_block:sculk_sensor:ancient_cities:silktouch,overworld,overworld
 minecraft:music_disc_pigstep,S,11,item,,,657.9374,665.2337,loot:nether_complexes,nether,nether
 fasbingo_tierlist:one_of_end_stone,S,11,one_of,,2,682.7750,690.0714,mine:vein:end_stone,end,end
 minecraft:honeycomb_block,S,11,item,,,689.2525,699.5711,craft:honeycomb_block#0,overworld,overworld
-fasbingo_tierlist:one_of_pottery_sherd_s,S,11,one_of,,7,697.1339,819.4691,brush:burn_pottery_sherd:trail_ruins_rare,overworld,overworld
 minecraft:host_armor_trim_smithing_template,S,11,item,,,697.1339,819.4691,brush:host_armor_trim_smithing_template:trail_ruins_rare,overworld,overworld
 minecraft:music_disc_relic,S,11,item,,,697.1339,819.4691,brush:music_disc_relic:trail_ruins_rare,overworld,overworld
 minecraft:raiser_armor_trim_smithing_template,S,11,item,,,697.1339,819.4691,brush:raiser_armor_trim_smithing_template:trail_ruins_rare,overworld,overworld
@@ -65,13 +65,13 @@ minecraft:honey_block,S,12,item,,,1333.0978,1333.0978,craft:honey_block#0,overwo
 minecraft:netherite_horse_armor,S,12,item,,,1350.3258,1357.6221,craft:netherite_horse_armor#0,nether,nether
 minecraft:spire_armor_trim_smithing_template,S,12,item,,,1359.8963,1367.1926,loot:end_cities,end,end
 minecraft:vex_armor_trim_smithing_template,S,12,item,,,1487.7395,1515.3957,loot:woodland_mansions,overworld,overworld
-fasbingo_tierlist:one_of_abandoned_camp_map,S,12,one_of,,5,1514.0701,1514.0701,loot:abandoned_camp,overworld,overworld
 minecraft:sculk_catalyst,S,12,item,,,1530.9815,1530.9815,loot_block:sculk_catalyst:strongholds:silktouch,overworld,overworld
 fasbingo_tierlist:one_of_froglight,S,12,one_of,,3,1551.9062,1566.4989,special:ochre_froglight:frog:magma_cube,nether,nether
 minecraft:exposed_copper_bars,S,12,group,copper,,1644.8016,1644.8016,oxidize:exposed_copper_bars,overworld,overworld
 minecraft:exposed_lightning_rod,S,12,group,lightning_rod,,1678.6595,1678.6595,oxidize:exposed_lightning_rod,overworld,overworld
 minecraft:exposed_copper_chain,S,12,group,copper_chain,,1692.8372,1771.0280,oxidize:exposed_copper_chain,overworld,overworld
 minecraft:diamond_nautilus_armor,S,12,item,,,1746.4185,1746.4185,loot:ocean_ruins,overworld,overworld
+fasbingo_tierlist:one_of_abandoned_camp_map,S,12,one_of,,5,1802.4644,1802.4644,oneof:loot:abandoned_camp,overworld,overworld
 minecraft:large_fern,S,12,item,,,1806.1632,1806.1632,loot:villages,overworld,overworld
 minecraft:ominous_bottle,S,12,item,,,1842.6555,1885.1653,loot:trial_chambers:reward,overworld,overworld
 minecraft:diamond_ore,S,12,item,,,1887.0175,1978.8993,mine:cave:diamond_ore:silktouch,overworld,overworld
@@ -132,6 +132,7 @@ minecraft:beetroot_seeds,A,9,item,,,119.3416,200.3581,plant:beetroot_seeds:beetr
 minecraft:bone_block,A,9,item,,,123.4767,245.0014,craft:bone_block#0,overworld,overworld
 minecraft:leather_chestplate,A,9,group,leather,,125.0845,182.1281,craft:leather_chestplate#0,overworld,overworld
 minecraft:lectern,A,9,item,,,130.0522,197.8417,craft:lectern#0,overworld,overworld
+fasbingo_tierlist:one_of_pottery_sherd_a,A,9,one_of,,13,134.8916,202.7988,oneof:minecraft:archaeology/ocean_ruin_cold,overworld,overworld
 minecraft:beetroot,A,9,item,,,135.8416,216.8581,plant:beetroot:beetroots:bonemeal,overworld,overworld
 minecraft:nether_wart,A,9,item,,,150.4996,157.7959,mine:vein:nether_wart,nether,nether
 minecraft:brown_candle,A,9,group,candle,,157.2941,157.2941,craft:brown_candle#0,overworld,overworld
@@ -178,7 +179,6 @@ minecraft:copper_nautilus_armor,A,9,item,,,194.0465,194.0465,loot:ocean_ruins,ov
 minecraft:ender_pearl,A,9,item,,,194.4421,201.7385,roam:ender_pearl:enderman:warped_forest,overworld,nether
 minecraft:red_nether_bricks,A,9,item,,,195.5393,202.8357,craft:red_nether_bricks#0,nether,nether
 minecraft:crafter,A,9,item,,,203.2521,215.8898,craft:crafter#0,overworld,overworld
-fasbingo_tierlist:one_of_pottery_sherd_a,A,9,one_of,,13,206.8556,360.4585,brush:angler_pottery_sherd:ocean_ruin_warm,overworld,overworld
 minecraft:sniffer_egg,A,10,item,,,206.8556,360.4585,brush:sniffer_egg:ocean_ruin_warm,overworld,overworld
 minecraft:magma_cream,A,9,item,,,211.0135,218.3099,loot:nether_complexes,nether,nether
 minecraft:daylight_detector,A,9,item,,,215.1110,222.4073,craft:daylight_detector#0,nether,nether
@@ -246,6 +246,7 @@ minecraft:waxed_copper_bars,A,10,group,copper,,411.4572,421.7759,transmute:waxed
 minecraft:podzol,A,10,item,,,414.9612,414.9612,mine:vein:podzol:silktouch,overworld,overworld
 minecraft:mycelium,A,10,item,,,439.7202,439.7202,mine:vein:mycelium:silktouch,overworld,overworld
 minecraft:waxed_copper_lantern,A,10,group,copper_lantern,,441.4471,470.9548,transmute:waxed_copper_lantern:copper_lantern,overworld,overworld
+fasbingo_tierlist:one_of_cartographer_map,A,10,one_of,,10,444.5727,463.8771,oneof:trade_offer:cartographer/2,overworld,overworld
 minecraft:waxed_lightning_rod,A,10,item,,,445.3151,455.6337,transmute:waxed_lightning_rod:lightning_rod,overworld,overworld
 minecraft:waxed_copper_chain,A,10,item,,,459.4928,538.3616,transmute:waxed_copper_chain:copper_chain,overworld,overworld
 minecraft:piglin_banner_pattern,A,10,item,,,466.3986,473.6949,loot:nether_complexes,nether,nether
@@ -413,7 +414,6 @@ minecraft:tadpole_bucket,B,8,item,,,80.9229,93.5606,scoop:tadpole_bucket:tadpole
 minecraft:bow,B,8,item,,,82.3708,82.3708,craft:bow#0,overworld,overworld
 minecraft:copper_axe,B,8,item,,,82.4452,82.4452,craft:copper_axe#0,overworld,overworld
 minecraft:copper_pickaxe,B,8,item,,,82.4452,82.4452,craft:copper_pickaxe#0,overworld,overworld
-fasbingo_tierlist:one_of_cartographer_map,B,8,one_of,,10,82.8246,84.8207,trade:cartographer/2:desert_village_map:cartographer/2/emerald_and_compass_village_desert_map,overworld,overworld
 fasbingo_tierlist:one_of_banner,B,8,one_of,,16,83.8799,83.8799,craft:black_banner#0,overworld,overworld
 minecraft:azalea_leaves,B,8,item,,,85.0180,95.3366,mine:vein:azalea_leaves:shears,overworld,overworld
 minecraft:redstone_torch,B,8,item,,,85.2846,97.9223,craft:redstone_torch#0,overworld,overworld

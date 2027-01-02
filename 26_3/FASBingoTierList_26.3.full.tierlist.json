@@ -166,6 +166,7 @@
         "minecraft:yellow_shulker_box"
     ],
     "A": [
+        "fasbingo_tierlist:one_of_cartographer_map",
         "minecraft:amethyst_cluster",
         "minecraft:amethyst_shard",
         "minecraft:ancient_debris",
@@ -429,7 +430,6 @@
         "minecraft:white_candle"
     ],
     "B": [
-        "fasbingo_tierlist:one_of_cartographer_map",
         "minecraft:acacia_chest_boat",
         "minecraft:acacia_hanging_sign",
         "minecraft:acacia_leaves",

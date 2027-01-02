@@ -117,6 +117,7 @@ Objective ids whose members are all tedious are written into `tedious` as well.
 ### Simplified Objectives
 
 - The data pack defines the `one_of_*` objectives referenced by both tier lists and matching tags.
-- Family objectives are used by the simplified tier list only: same family, same band, costed at the cheapest member. Cross-band concept families are split by band and need at least two members per bucket.
-- Shared-source map objectives are used by both tier lists: `fasbingo_tierlist:one_of_cartographer_map` for the maps sold by cartographers and `fasbingo_tierlist:one_of_abandoned_camp_map` for the maps found in abandoned camps. Members share one draw pool, so the cost is `1 / Σ(1/cᵢ)`, and the tier is recomputed from that cost.
+- Family objectives are used by the simplified tier list only: same family, same band; cross-band concept families are split by band and need at least two members per bucket.
+- Shared-source map objectives are used by both tier lists: `fasbingo_tierlist:one_of_cartographer_map` for the maps sold by cartographers and `fasbingo_tierlist:one_of_abandoned_camp_map` for the maps found in abandoned camps.
+- Costs are computed from the draw event: when members come from the same draw event (one simple single-pool loot table, e.g. the archaeology sherd objectives `one_of_pottery_sherd_a` / `one_of_pottery_sherd_s`; one villager-level offer pool, e.g. the cartographer maps; or one action that yields several members, e.g. the abandoned camp maps), fixed costs are paid once and probabilities add on the margin, and the tier is recomputed from that cost. Objectives with no matching draw event are costed at the cheapest member.
 - Generated objective IDs and member lists stay coordinated with the tier-list artifacts for the target Minecraft version.
