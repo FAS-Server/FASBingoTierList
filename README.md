@@ -19,6 +19,7 @@ Each target Minecraft version has its own directory. A new directory is created 
     in_the_nether.json
     in_the_end.json
     needs_silk_touch.json
+    tedious.json
   datapack/
     pack.mcmeta
     data/
@@ -28,19 +29,19 @@ Each target Minecraft version has its own directory. A new directory is created 
             one_of_*.json
 ```
 
-- `full.tierlist.json`: Full item list for Yet Another Minecraft Bingo, preserving shape variants without collapsing `one_of` groups.
-- `simplified.tierlist.json`: Simplified item list for Yet Another Minecraft Bingo, removing shape variants and collapsing same-family, same-band objectives into our own `fasbingo_tierlist:one_of_*` objectives.
+- `full.tierlist.json`: Full item list for Yet Another Minecraft Bingo, preserving shape variants. It collapses no family groups and only collapses the shared-source map groups into `fasbingo_tierlist:one_of_*` objectives.
+- `simplified.tierlist.json`: Simplified item list for Yet Another Minecraft Bingo, removing shape variants and collapsing same-family, same-band objectives and the shared-source map groups into our own `fasbingo_tierlist:one_of_*` objectives.
 - Both `.csv` files: For manual review, including columns for reachable dimensions and recommended dimensions.
-- `meta.json`: Records scoring criteria, input fingerprints, and item counts for each difficulty tier.
+- `meta.json`: Records scoring criteria, input fingerprints, item counts for each difficulty tier, the `one_of` kinds, and the `tedious` rule thresholds.
 - `presets.json`: The `itemFilterPresets` and `difficultyPresets` blocks for the mod configuration, tuned against the exported lists.
-- `tags/`: Recommended dimension tags and Silk Touch tags.
-- `datapack/`: Data pack defining the `fasbingo_tierlist:one_of_*` objectives referenced by `simplified.tierlist.json` (and by objective entries in `tags/`); the ids and member lists are generated together with the tier list. `full.tierlist.json` does not reference these objectives.
+- `tags/`: Recommended dimension tags, Silk Touch tags, and the `tedious` tag.
+- `datapack/`: Data pack defining the `fasbingo_tierlist:one_of_*` objectives referenced by both tier lists and by objective entries in `tags/`; the ids and member lists are generated together with the tier list. `full.tierlist.json` references only the shared-source map objectives; family objectives are used by `simplified.tierlist.json` only.
 
 ## Installation
 
 1. Copy the desired `*.tierlist.json` file(s) into `config/yet-another-minecraft-bingo/tierlists/`.
 2. Copy `tags/*.json` into `config/yet-another-minecraft-bingo/tags/`. Tags with the same name override the mod's built-in tags.
-3. Copy the `datapack/` folder into `<world>/datapacks/` (or zip it and copy the archive) and make sure it is enabled. It defines the `fasbingo_tierlist:one_of_*` objectives used by `simplified.tierlist.json`.
+3. Copy the `datapack/` folder into `<world>/datapacks/` (or zip it and copy the archive) and make sure it is enabled. It defines the `fasbingo_tierlist:one_of_*` objectives used by both tier lists.
 4. Merge the `itemFilterPresets` and `difficultyPresets` blocks from `presets.json` into `config/yet-another-minecraft-bingo/config.json`.
 5. In `config/yet-another-minecraft-bingo/game-options.json` and `config/yet-another-minecraft-bingo/game-options-default.json`, find the `itemFilter` field in each entry of the `cards` array:
    - For the full item pool, set:
@@ -67,8 +68,8 @@ This repository adds FAS-specific item pools, filter presets, difficulty distrib
 
 ### Item Pools
 
-- The full tier list preserves shape variants and individual item entries.
-- The simplified tier list removes shape variants and combines compatible family members in the same difficulty band into `fasbingo_tierlist:one_of_*` objectives.
+- The full tier list preserves shape variants and individual item entries. It collapses only the shared-source map groups into `one_of` objectives.
+- The simplified tier list removes shape variants and combines compatible family members in the same difficulty band, plus the shared-source map groups, into `fasbingo_tierlist:one_of_*` objectives.
 - Both tier lists exclude challenge objectives and advancements.
 - The CSV files provide manual-review detail, including reachable dimensions and recommended dimensions.
 
@@ -96,10 +97,26 @@ For an overworld-only card, excluding `in_the_nether` and `in_the_end` is prefer
 
 - `in_overworld`, `in_the_nether`, and `in_the_end` describe the recommended dimensions for items.
 - `needs_silk_touch` identifies objectives that require Silk Touch.
+- `tedious` identifies repetitive objectives; it overrides the mod's built-in `tedious` tag.
 - These tags override the mod's built-in tags with the same names and can be used directly in filter expressions or filter presets.
+
+### Tedious Objectives
+
+`tedious` is derived from the recommended-route dependency closure, route prefixes, and tiers of the score table instead of copying the mod's built-in list. Thresholds are tier numbers and are recorded in `meta.json` under `tedious`.
+
+- Waiting: the dependency closure contains an `oxidize` action, no tier threshold (this includes waxed variants whose ingredient is an oxidized block).
+- Ominous vault: the dependency closure contains `loot:trial_chambers:reward_ominous`.
+- Archaeology search: route prefix `brush` with a structure travel cost reaching the tier 10 lower bound.
+- Silk Touch: the recommended route uses Silk Touch and `tier` is at least 11.
+- Armor trim templates and banner patterns: `tier` at least 13.
+- Music discs: `tier` at least 12, `roam` routes excluded.
+- Growth: route prefixes `grow`, `plant`, `dig` with `tier` at least 11.
+
+Objective ids whose members are all tedious are written into `tedious` as well.
 
 ### Simplified Objectives
 
-- The data pack defines the `one_of_*` objectives referenced by the simplified tier list and matching tags.
-- The full tier list does not use these objectives.
+- The data pack defines the `one_of_*` objectives referenced by both tier lists and matching tags.
+- Family objectives are used by the simplified tier list only: same family, same band, costed at the cheapest member. Cross-band concept families are split by band and need at least two members per bucket.
+- Shared-source map objectives are used by both tier lists: `fasbingo_tierlist:one_of_cartographer_map` for the maps sold by cartographers and `fasbingo_tierlist:one_of_abandoned_camp_map` for the maps found in abandoned camps. Members share one draw pool, so the cost is `1 / Σ(1/cᵢ)`, and the tier is recomputed from that cost.
 - Generated objective IDs and member lists stay coordinated with the tier-list artifacts for the target Minecraft version.

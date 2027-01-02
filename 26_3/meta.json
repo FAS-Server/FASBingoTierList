@@ -26,58 +26,105 @@
     "version": "2.3.0"
   },
   "grade": {
-    "digest": "569c703dbefc7cc072df2b573b88732ce19ab153d748e3aae8e993f05a6fabe6"
+    "digest": "30c31d9c1ef9c99a2a123056c392c650dae7a21acc59bf95489c716f26443901"
   },
   "grouping": "family_and_tier",
   "one_of": {
-    "aggregate": "min",
-    "applies_to": "FASBingoTierList_26.3.simplified",
+    "kinds": [
+      {
+        "aggregate": "min",
+        "applies_to": [
+          "FASBingoTierList_26.3.simplified"
+        ],
+        "count": 59,
+        "source": "family"
+      },
+      {
+        "aggregate": "harmonic",
+        "applies_to": [
+          "FASBingoTierList_26.3.full",
+          "FASBingoTierList_26.3.simplified"
+        ],
+        "count": 2,
+        "source": "shared_source"
+      }
+    ],
     "namespace": "fasbingo_tierlist",
-    "scope": "same_band",
-    "source": "family"
+    "scope": "same_band"
   },
   "pack": "26.3",
+  "tedious": {
+    "counts": {
+      "items": 79,
+      "objectives": 2
+    },
+    "rules": {
+      "archaeology_route_prefixes": [
+        "brush"
+      ],
+      "archaeology_travel_tier": 10,
+      "armor_trim_tier": 13,
+      "banner_pattern_tier": 13,
+      "growth_route_prefixes": [
+        "grow",
+        "plant",
+        "dig"
+      ],
+      "growth_tier": 11,
+      "music_disc_excluded_route_prefixes": [
+        "roam"
+      ],
+      "music_disc_tier": 12,
+      "ominous_reward_actions": [
+        "loot:trial_chambers:reward_ominous"
+      ],
+      "silk_tier": 11,
+      "wait_route_prefixes": [
+        "oxidize"
+      ]
+    }
+  },
   "tierlists": {
     "FASBingoTierList_26.3.full": {
       "band_counts": {
-        "A": 219,
-        "B": 470,
-        "C": 510,
+        "A": 261,
+        "B": 431,
+        "C": 508,
         "D": 155,
-        "S": 176
+        "S": 162
       },
       "counts": {
-        "entries": 1530,
-        "group_items": 897,
-        "groups": 151,
-        "one_of": 0,
+        "entries": 1517,
+        "group_items": 893,
+        "groups": 153,
+        "one_of": 2,
         "one_of_dropped": 0,
         "rows": 1534,
         "scored": 1530,
         "shape_excluded": 0,
-        "singles": 633,
+        "singles": 622,
         "unscored": 4
       },
       "kind": "full"
     },
     "FASBingoTierList_26.3.simplified": {
       "band_counts": {
-        "A": 132,
-        "B": 266,
-        "C": 187,
+        "A": 156,
+        "B": 268,
+        "C": 185,
         "D": 83,
-        "S": 144
+        "S": 124
       },
       "counts": {
-        "entries": 812,
-        "group_items": 196,
-        "groups": 35,
-        "one_of": 60,
+        "entries": 816,
+        "group_items": 210,
+        "groups": 38,
+        "one_of": 61,
         "one_of_dropped": 0,
         "rows": 1534,
         "scored": 1530,
         "shape_excluded": 423,
-        "singles": 556,
+        "singles": 545,
         "unscored": 4
       },
       "kind": "simplified"
